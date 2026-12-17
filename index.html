@@ -554,16 +554,25 @@ $('rows').addEventListener('mouseover', e=>{const r=e.target.closest('.srow'); i
 $('rows').addEventListener('focusin', e=>{const r=e.target.closest('.srow'); if(r) pick(r.dataset.k)});
 pick('agro');
 
+const C='fill="var(--bc)"', K='fill="var(--bk)"', SH='fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"';
+const PK={
+ agro:['Bidón',`<rect x="30" y="16" width="26" height="14" rx="3" ${K}/><rect x="34" y="30" width="18" height="10" ${C}/><path d="M22 52Q22 40 34 40H86Q98 40 98 52V152Q98 163 87 163H33Q22 163 22 152Z" ${C}/><rect x="64" y="47" width="26" height="12" rx="6" fill="var(--surface)"/><path d="M30 60V150" ${SH}/>`],
+ pharma:['Caja con pluma inyectable',`<path d="M24 34H96V163H24Z" ${C}/><path d="M24 34L32 22H88L96 34Z" ${K}/><rect x="34" y="50" width="52" height="11" rx="5.5" fill="#fff"/><rect x="34" y="50" width="16" height="11" rx="5.5" ${K}/><rect x="60" y="53" width="14" height="5" rx="1" fill="var(--bc)" opacity=".5"/><path d="M86 55.5H94" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M24 142H96" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>`],
+ vet:['Frasco dosificador',`<path d="M56 4H64L68 26H52Z" ${K}/><rect x="46" y="26" width="28" height="12" rx="2" ${K}/><path d="M30 62Q30 38 50 38H70Q90 38 90 62V152Q90 163 79 163H41Q30 163 30 152Z" ${C}/><path d="M38 62Q38 50 47 47" ${SH}/><path d="M78 140H86M78 147H86M78 154H86" stroke="#fff" stroke-opacity=".6" stroke-width="1.6"/>`],
+ medtech:['Caja de test rápido',`<path d="M22 28H98V163H22Z" ${C}/><path d="M22 28H98V40H22Z" ${K}/><rect x="36" y="47" width="48" height="19" rx="4" fill="#fff"/><rect x="42" y="52" width="20" height="9" rx="1.5" fill="var(--bc)" opacity=".25"/><path d="M48 53V60M55 53V60" stroke="#C8321B" stroke-width="1.6"/><circle cx="74" cy="56.5" r="4" fill="var(--bc)" opacity=".35"/><path d="M22 144H98" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>`],
+ bio:['Vial',`<rect x="42" y="14" width="36" height="9" rx="2" ${K}/><rect x="40" y="23" width="40" height="16" rx="2" fill="#AEB6C4"/><rect x="48" y="39" width="24" height="10" ${C} opacity=".55"/><path d="M30 64Q30 49 46 49H74Q90 49 90 64V153Q90 163 80 163H40Q30 163 30 153Z" ${C} opacity=".55"/><path d="M30 138H90V153Q90 163 80 163H40Q30 163 30 153Z" ${C}/><path d="M38 66V128" ${SH}/>`],
+ cosmetics:['Pote de crema',`<rect x="18" y="44" width="84" height="28" rx="5" ${K}/><path d="M26 51H94M26 58H94M26 65H94" stroke="#fff" stroke-opacity=".25" stroke-width="2"/><path d="M22 72H98V140Q98 152 86 152H34Q22 152 22 140Z" ${C}/><path d="M30 84V134" ${SH}/>`],
+ food:['Frasco de suplemento',`<rect x="34" y="12" width="52" height="24" rx="4" ${K}/><path d="M42 16V32M50 16V32M58 16V32M66 16V32M74 16V32" stroke="#fff" stroke-opacity=".3" stroke-width="2"/><rect x="38" y="36" width="44" height="8" ${C}/><path d="M24 58Q24 44 38 44H82Q96 44 96 58V151Q96 163 84 163H36Q24 163 24 151Z" ${C}/><path d="M32 60V66" ${SH}/><circle cx="42" cy="148" r="5" fill="#fff" opacity=".7"/><circle cx="56" cy="151" r="5" fill="#fff" opacity=".5"/>`],
+ chem:['Tambor',`<rect x="20" y="22" width="80" height="141" rx="6" ${C}/><rect x="17" y="18" width="86" height="10" rx="3" ${K}/><rect x="17" y="58" width="86" height="6" rx="3" ${K}/><rect x="17" y="142" width="86" height="6" rx="3" ${K}/><rect x="17" y="157" width="86" height="8" rx="3" ${K}/><circle cx="82" cy="42" r="5" fill="#fff" opacity=".6"/><path d="M28 70V136" ${SH}/>`]
+};
 // venta ilegal
 $('tabs').innerHTML = S.map(s=>`<button class="tab" role="tab" aria-selected="false" data-k="${s.k}">${s.n}</button>`).join('');
 function radar(k){
   const s = S.find(x=>x.k===k), l=s.log[0]; logoTo(s);
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected', t.dataset.k===k));
   $('cmp').innerHTML = `<div class="a"><div class="label">El aviso · ${l[2]} · ${l[0]}</div><p>${l[1]}</p></div>
-  <div class="r" style="--bc:${s.c};--bk:${s.a}"><svg viewBox="0 0 120 170" role="img" aria-label="Envase genérico leído por Reader">
-    <rect x="44" y="6" width="32" height="16" rx="3" fill="var(--bk)"/><rect x="48" y="22" width="24" height="13" fill="var(--bc)"/>
-    <path d="M28 54Q28 35 48 35H72Q92 35 92 54V152Q92 163 81 163H39Q28 163 28 152Z" fill="var(--bc)"/>
-    <path d="M36 54Q36 44 46 42" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+  <div class="r" style="--bc:${s.c};--bk:${s.a}"><svg viewBox="0 0 120 170" role="img" aria-label="${PK[s.k][0]} leído por Reader">
+    ${PK[s.k][1]}
     <rect x="28" y="74" width="64" height="58" fill="#fff"/>
     <rect x="35" y="82" width="34" height="6" fill="var(--bk)"/><rect x="35" y="93" width="50" height="2.5" fill="#9AA3B2"/><rect x="35" y="99" width="42" height="2.5" fill="#9AA3B2"/>
     <rect x="35" y="109" width="50" height="15" fill="none" stroke="#C8321B" stroke-width="1.6" stroke-dasharray="4 3"/>
@@ -571,7 +580,7 @@ function radar(k){
     <path d="M20 80V68H32M88 68H100V80M100 126V138H88M32 138H20V126" fill="none" stroke="#0A0F1C" stroke-width="2.2"/>
     <rect class="scan" x="18" y="77" width="84" height="2" fill="#C8321B"/>
   </svg>
-  <div><div class="label">Reader · lee la etiqueta del envase</div>
+  <div><div class="label">Reader · lee la etiqueta · ${PK[s.k][0]}</div>
   <dl><dt>N.º de registro</dt><dd>no figura</dd><dt>Titular</dt><dd>sin identificar</dd><dt>Lote y vencimiento</dt><dd>ilegibles</dd></dl></div></div>
   <div class="x">No calza</div>
   <div class="b"><div class="label">El registro oficial</div><p>${s.cruce}</p></div>`;
